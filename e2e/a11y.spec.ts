@@ -70,13 +70,24 @@ test.describe("accessibilité", () => {
     await page.addInitScript(() =>
       localStorage.setItem(
         "cleanlap.favorites.v1",
-        JSON.stringify(["driver:antonelli", "team:mercedes"]),
+        JSON.stringify(["driver:max_verstappen", "team:mercedes"]),
       ),
     );
 
-    for (const route of ["/standings", "/"]) {
+    for (const route of ["/standings?season=2024", "/"]) {
       await page.goto(route);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      if (route === "/") {
+        await expect(
+          page.getByText("Mes favoris", { exact: true }),
+        ).toBeVisible();
+      } else {
+        await expect(
+          page.getByRole("button", {
+            name: /max verstappen en favori/i,
+            pressed: true,
+          }),
+        ).toBeVisible();
+      }
 
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

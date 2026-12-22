@@ -47,6 +47,46 @@ function watchForErrors(page: Page) {
   return errors;
 }
 
+function noUpcomingRace(page: Page) {
+  return page.getByText("Aucune course à venir pour le moment.", {
+    exact: true,
+  });
+}
+
+function mainContent(page: Page, path: string) {
+  const heading = page.getByRole("main").getByRole("heading", { level: 1 });
+  return path === "/" ? heading.or(noUpcomingRace(page)) : heading;
+}
+
+function weekendCalendarLink(page: Page) {
+  return page.getByRole("link", { name: /ajouter le week-end à mon agenda/i });
+}
+
+async function openWeekend(page: Page): Promise<boolean> {
+  const response = await page.goto("/weekend");
+  expect(response?.status()).toBe(200);
+
+  const emptyState = page.getByRole("heading", {
+    level: 1,
+    name: /^aucun week-end en cours$/i,
+  });
+  const schedule = page.getByText("Déroulé du week-end", { exact: true });
+  await expect(emptyState.or(schedule)).toBeVisible();
+
+  if (await emptyState.isVisible()) {
+    await expect(
+      page.getByRole("main").getByRole("link", { name: /voir le calendrier/i }),
+    ).toHaveAttribute("href", "/calendar");
+    await expect(weekendCalendarLink(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /me prévenir|désactiver le rappel/i }),
+    ).toHaveCount(0);
+    return false;
+  }
+
+  return true;
+}
+
 const ROUTES = [
   { path: "/", label: "Accueil" },
   { path: "/weekend", label: "Week-end" },
@@ -69,15 +109,13 @@ test.describe("routes principales", () => {
       const response = await page.goto(route.path);
       expect(response?.status(), `statut HTTP de ${route.path}`).toBe(200);
 
-      const heading = page.getByRole("heading", { level: 1 });
-      await expect(heading).toBeVisible();
+      const content = mainContent(page, route.path);
+      await expect(content).toBeVisible();
 
       if ("heading" in route && route.heading) {
-        await expect(heading).toHaveText(route.heading);
+        await expect(content).toHaveText(route.heading);
       } else {
-        // Le titre de la home est le nom du prochain Grand Prix : variable,
-        // mais jamais vide.
-        await expect(heading).not.toBeEmpty();
+        await expect(content).not.toBeEmpty();
       }
 
       // La navigation globale doit être rendue sur chaque page.
@@ -90,7 +128,7 @@ test.describe("routes principales", () => {
   }
 });
 
-test("la home affiche le compte à rebours sans erreur d'hydratation", async ({
+test("l'état de la prochaine course s'affiche sans erreur d'hydratation", async ({
   page,
 }) => {
   const errors = watchForErrors(page);
@@ -102,7 +140,7 @@ test("la home affiche le compte à rebours sans erreur d'hydratation", async ({
   const countdown = page.locator("[data-countdown]");
   const raceOver = page.getByText("C'est l'heure de la course");
 
-  await expect(countdown.or(raceOver).first()).toBeVisible();
+  await expect(countdown.or(raceOver).or(noUpcomingRace(page))).toBeVisible();
 
   if (await countdown.isVisible()) {
     await expect(countdown).not.toContainText("--", { timeout: 20_000 });
@@ -141,31 +179,19 @@ test("l'onglet Qualifications charge ses propres résultats", async ({
   await expect(qualifyingTable.locator("tbody tr")).toHaveCount(20);
 });
 
-test("le week-end en cours détaille toutes ses sessions", async ({ page }) => {
+test("le week-end détaille ses sessions ou renvoie au calendrier", async ({
+  page,
+}) => {
   const errors = watchForErrors(page);
 
-  const response = await page.goto("/weekend");
-  expect(response?.status()).toBe(200);
+  if (await openWeekend(page)) {
+    // Un week-end a au moins les essais, les qualifications et la course.
+    const timeline = page.getByRole("listitem").filter({ hasText: "Course" });
+    await expect(timeline.first()).toBeVisible();
 
-  // Hors saison la page affiche un état vide assumé : les deux formes sont
-  // valides, ce qui ne l'est pas c'est une erreur ou une page cassée.
-  const timeline = page.getByRole("listitem").filter({ hasText: "Course" });
-  const emptyState = page.getByRole("heading", {
-    name: "Aucun week-end en cours",
-  });
-
-  if (await emptyState.isVisible()) {
-    expect(errors).toEqual([]);
-    return;
+    const statuses = page.getByText(/^(Terminé|En direct|À venir)$/);
+    expect(await statuses.count()).toBeGreaterThanOrEqual(3);
   }
-
-  // Un week-end a au moins essais, qualifs et course.
-  await expect(page.getByText("Déroulé du week-end")).toBeVisible();
-  await expect(timeline.first()).toBeVisible();
-
-  // Chaque session porte un état explicite.
-  const statuses = page.getByText(/^(Terminé|En direct|À venir)$/);
-  expect(await statuses.count()).toBeGreaterThanOrEqual(3);
 
   expect(errors, "erreurs console sur /weekend").toEqual([]);
 });
@@ -330,19 +356,19 @@ test.describe("rappel avant la course", () => {
 
   /** Le href de l'export agenda, tel que la page le publie. */
   async function hrefAgenda(page: Page): Promise<string> {
-    const lien = page.getByRole("link", {
-      name: /ajouter le week-end à mon agenda/i,
-    });
+    const lien = weekendCalendarLink(page);
     await expect(lien).toBeVisible();
     return (await lien.getAttribute("href")) ?? "";
   }
 
-  test("le week-end s'exporte en calendrier avec une alarme", async ({
+  test("une manche s'exporte en calendrier avec une alarme", async ({
     page,
     request,
   }) => {
-    await page.goto("/weekend");
-    const href = await hrefAgenda(page);
+    // La première manche de 2024 garde l'export vérifiable en fin de saison.
+    const href = (await openWeekend(page))
+      ? await hrefAgenda(page)
+      : "/api/calendar?season=2024&round=1";
     expect(href).toMatch(/^\/api\/calendar\?season=\d{4}&round=\d+$/);
 
     const response = await request.get(href);
@@ -381,20 +407,18 @@ test.describe("rappel avant la course", () => {
   }) => {
     // C'est l'état réel d'un Chromium sans interface, et celui d'un visiteur
     // qui a bloqué le site : la fonctionnalité doit rester utile.
-    await page.goto("/weekend");
+    if (!(await openWeekend(page))) return;
 
     await expect(
       page.getByRole("button", { name: /me prévenir/i }),
     ).toHaveCount(0);
     await expect(page.getByText(/notifications sont bloquées/i)).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /ajouter le week-end à mon agenda/i }),
-    ).toBeVisible();
+    await expect(weekendCalendarLink(page)).toBeVisible();
   });
 
   test("le bouton de rappel bascule et se souvient", async ({ page }) => {
     await page.addInitScript(bouchonNotifications);
-    await page.goto("/weekend");
+    if (!(await openWeekend(page))) return;
 
     const bouton = page.getByRole("button", { name: /me prévenir/i });
     await expect(bouton).toBeVisible();
@@ -420,7 +444,7 @@ test.describe("rappel avant la course", () => {
     request,
   }) => {
     // On lit le départ réel dans le fichier que la page elle-même publie.
-    await page.goto("/weekend");
+    if (!(await openWeekend(page))) return;
     const ics = await (await request.get(await hrefAgenda(page))).text();
     const course = ics
       .split("BEGIN:VEVENT")
@@ -1050,7 +1074,7 @@ test.describe("mise en page mobile", () => {
         await page.goto(route);
         // Une page blanche ne déborde jamais : on refuse de conclure sur une
         // page qui n'a pas rendu.
-        await expect(page.locator("h1").first()).toBeVisible();
+        await expect(mainContent(page, route)).toBeVisible();
 
         const { scrollWidth, innerWidth, coupable } = await page.evaluate(
           () => {
