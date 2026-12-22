@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Shell } from "@/components/layout/Shell";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_OPEN_GRAPH, SITE_URL } from "@/lib/site";
 import NextTopLoader from "nextjs-toploader";
 import React from "react";
 
@@ -35,15 +35,7 @@ export const metadata: Metadata = {
   description:
     "Prochaine course, résultats, classements et calendrier de Formule 1, en un coup d'œil.",
   applicationName: SITE_NAME,
-  openGraph: {
-    title: "CleanLap — Tableau de bord Formule 1",
-    description:
-      "Une application pour les fans de Formule 1. Votre tableau de bord F1 clair, rapide et accessible.",
-    url: "./",
-    siteName: SITE_NAME,
-    locale: "fr_FR",
-    type: "website",
-  },
+  openGraph: { ...SITE_OPEN_GRAPH, url: "./" },
   twitter: {
     card: "summary_large_image",
     title: "CleanLap — Tableau de bord Formule 1",

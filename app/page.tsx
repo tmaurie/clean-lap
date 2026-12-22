@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
@@ -9,6 +10,7 @@ import {
   fetchConstructorStandings,
   fetchDriverStandings,
 } from "@/lib/api/standings";
+import { SITE_OPEN_GRAPH } from "@/lib/site";
 import { formatRaceDay, toRaceDate } from "@/lib/utils/date";
 import { resolveCurrentRace } from "@/features/season/currentRace";
 import { currentSeason } from "@/lib/utils/season";
@@ -22,6 +24,12 @@ import { RacePodium } from "@/components/home/RacePodium";
 import { StandingsToggleList } from "@/components/home/StandingsToggleList";
 
 export const revalidate = 60;
+
+// Vercel peut exposer le chemin interne `/index` au pré-rendu de l'accueil.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { ...SITE_OPEN_GRAPH, url: "/" },
+};
 
 function formatSessionTime(session?: {
   date: string | null;
