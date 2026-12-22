@@ -61,9 +61,9 @@ L'application est servie sur [http://localhost:3000](http://localhost:3000).
 
 ### Variables d'environnement
 
-| Variable               | Rôle                                                                               | Défaut                        |
-| ---------------------- | ---------------------------------------------------------------------------------- | ----------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | URL publique, utilisée pour le sitemap, `robots.txt` et les métadonnées OpenGraph. | `https://cleanlap.vercel.app` |
+| Variable               | Rôle                                                                                   | Défaut                         |
+| ---------------------- | -------------------------------------------------------------------------------------- | ------------------------------ |
+| `NEXT_PUBLIC_SITE_URL` | URL publique des canoniques, du sitemap, de `robots.txt` et des métadonnées OpenGraph. | `https://clean-lap.vercel.app` |
 
 ### Scripts
 

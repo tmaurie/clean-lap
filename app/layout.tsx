@@ -29,6 +29,8 @@ export const metadata: Metadata = {
   // `metadataBase` permet à Next de résoudre les URL relatives (OpenGraph,
   // canoniques) ; sans elle, il avertit au build et émet des URL cassées.
   metadataBase: new URL(SITE_URL),
+  // Next résout `./` sur le chemin de la page, sans ses paramètres de filtre.
+  alternates: { canonical: "./" },
   title: "CleanLap — Tableau de bord Formule 1",
   description:
     "Prochaine course, résultats, classements et calendrier de Formule 1, en un coup d'œil.",
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
     title: "CleanLap — Tableau de bord Formule 1",
     description:
       "Une application pour les fans de Formule 1. Votre tableau de bord F1 clair, rapide et accessible.",
-    url: SITE_URL,
+    url: "./",
     siteName: SITE_NAME,
     locale: "fr_FR",
     type: "website",

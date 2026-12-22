@@ -870,6 +870,9 @@ test.describe("rendu serveur", () => {
 });
 
 test.describe("SEO", () => {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://clean-lap.vercel.app";
+
   test("chaque page porte un titre distinct", async ({ page }) => {
     const titres = new Map<string, string>();
 
@@ -899,7 +902,29 @@ test.describe("SEO", () => {
 
     const body = await response.text();
     expect(body).toContain("User-Agent: *");
-    expect(body).toContain("/sitemap.xml");
+    expect(body).toContain(`Sitemap: ${siteUrl}/sitemap.xml`);
+  });
+
+  test("les URL canoniques et OpenGraph reprennent le chemin des pages", async ({
+    page,
+  }) => {
+    for (const [route, canonicalPath] of [
+      ["/", ""],
+      ["/calendar?season=2024", "/calendar"],
+      ["/results/2024", "/results/2024"],
+      ["/results/2024/1", "/results/2024/1"],
+    ]) {
+      await page.goto(route);
+
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        `${siteUrl}${canonicalPath}`,
+      );
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        "content",
+        `${siteUrl}${canonicalPath}`,
+      );
+    }
   });
 
   test("le sitemap liste les pages et les saisons récentes", async ({
@@ -909,10 +934,23 @@ test.describe("SEO", () => {
     expect(response.status()).toBe(200);
 
     const xml = await response.text();
-    for (const route of ["/weekend", "/calendar", "/standings", "/drivers"]) {
-      expect(xml, `sitemap contient ${route}`).toContain(route);
+    const urls = Array.from(
+      xml.matchAll(/<loc>(.*?)<\/loc>/g),
+      ([, url]) => url,
+    );
+    for (const route of [
+      "",
+      "/weekend",
+      "/calendar",
+      "/standings",
+      "/drivers",
+      `/results/${fixtureYear}`,
+    ]) {
+      expect(urls).toContain(`${siteUrl}${route}`);
     }
-    expect(xml).toContain(`/results/${fixtureYear}`);
+    expect(new Set(urls.map((url) => new URL(url).origin))).toEqual(
+      new Set([new URL(siteUrl).origin]),
+    );
   });
 });
 

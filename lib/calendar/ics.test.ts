@@ -11,7 +11,7 @@ const course: CalendarEvent = {
   summary: "F1 — Grand Prix d'Italie",
   location: "Monza, Italy",
   description: "Manche 14 de la saison 2026",
-  url: "https://cleanlap.vercel.app/results/2026/14",
+  url: "https://clean-lap.vercel.app/results/2026/14",
   alarmMinutesBefore: 60,
 };
 
