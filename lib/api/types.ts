@@ -4,20 +4,19 @@
  * Écrites d'après les fixtures réelles de `docs/api/`, y compris leurs
  * incohérences — ce sont elles qui font les bugs :
  *
- * - `circuit` est un objet sur `/last` et sur la liste d'une saison, mais un
- *   tableau d'un élément quand on interroge une manche explicite ;
- * - les champs numériques arrivent tantôt en nombre, tantôt en chaîne, et
- *   parfois avec des valeurs textuelles (`"NC"`, `"not available"`) ;
+ * - les réponses en cache peuvent encore contenir des circuits sous forme de
+ *   tableau et des positions textuelles (`"NC"`, `"not available"`) ;
+ * - le format actuel renvoie un objet circuit et des positions numériques ou nulles ;
  * - l'endpoint pilote-saison utilise d'autres noms pour le circuit
  *   (`name`, `length`, `numberOfCorners`) que le reste de l'API ;
- * - `firstAppareance` porte bien cette faute de frappe côté API.
+ * - `firstAppearance` remplace les anciennes orthographes sur les écuries.
  *
  * Tout est optionnel : on ne peut rien exiger d'une API publique dont on ne
  * maîtrise pas le contrat. Le gain n'est pas la garantie, c'est que le
  * compilateur refuse désormais un nom de champ inventé.
  */
 
-/** Nombre ou chaîne : l'API mélange les deux sur les positions et les points. */
+/** Nombre ou chaîne pour couvrir aussi les anciennes réponses en cache. */
 export type ApiNumeric = number | string | null;
 
 export type ApiDriver = {
@@ -91,6 +90,8 @@ export type ApiSchedule = {
 export type ApiRaceResult = {
   position?: ApiNumeric;
   points?: ApiNumeric;
+  gridPosition?: ApiNumeric;
+  /** Ancien champ de la grille de départ, conservé pour le cache. */
   grid?: ApiNumeric;
   time?: string | null;
   fastLap?: string | null;
@@ -141,16 +142,10 @@ export type ApiRace = {
   laps?: number | null;
   url?: string | null;
   schedule?: ApiSchedule;
-  /** Objet ou tableau d'un élément selon l'endpoint. */
+  /** Objet dans le format actuel, parfois un tableau dans le cache. */
   circuit?: ApiCircuit | ApiCircuit[];
   winner?: ApiDriver | null;
   teamWinner?: ApiTeam | null;
-  results?: ApiRaceResult[];
-  qualyResults?: ApiQualyResult[];
-  sprintRaceResults?: ApiSprintResult[];
-  fp1Results?: ApiFreePracticeResult[];
-  fp2Results?: ApiFreePracticeResult[];
-  fp3Results?: ApiFreePracticeResult[];
 };
 
 export type ApiSeasonResponse = {
@@ -165,8 +160,19 @@ export type ApiSeasonResponse = {
   races?: ApiRace[];
 };
 
-/** Les endpoints d'une manche renvoient `races` en objet, pas en tableau. */
-export type ApiRaceResponse = { season?: ApiNumeric; races?: ApiRace };
+/** Les endpoints d'une manche renvoient un objet `races` avec les résultats de la séance. */
+export type ApiRaceResponse<Result = ApiRaceResult> = {
+  season?: ApiNumeric;
+  races?: ApiRace & {
+    results?: Result[];
+    /** Anciennes clés de classement, encore présentes dans le cache. */
+    qualyResults?: ApiQualyResult[];
+    sprintRaceResults?: ApiSprintResult[];
+    fp1Results?: ApiFreePracticeResult[];
+    fp2Results?: ApiFreePracticeResult[];
+    fp3Results?: ApiFreePracticeResult[];
+  };
+};
 
 export type ApiDriversResponse = {
   drivers?: ApiDriver[];
@@ -242,9 +248,8 @@ export type ApiConstructorChampionshipResponse = {
 };
 
 /**
- * `circuit` arrive en objet sur la liste d'une saison et sur `/last`, mais en
- * tableau d'un élément quand on interroge une manche explicite. Trois sites
- * lisaient la forme objet sans normaliser — révélé par le typage.
+ * Les anciennes réponses d'une manche peuvent encore contenir un tableau
+ * d'un seul circuit. Le format actuel renvoie directement l'objet.
  */
 export function normalizeCircuit(
   circuit: ApiCircuit | ApiCircuit[] | undefined,

@@ -141,14 +141,61 @@ describe("fetchQualifyingResults", () => {
   it("reprend le classement de la séance depuis gridPosition", async () => {
     const { results } = await fetchQualifyingResults("2024", "1");
 
+    expect(results).toHaveLength(20);
     expect(results[0].position).toBe("1");
     expect(results[0].driver).toBe("Max Verstappen");
     expect(results[1].position).toBe("2");
     expect(results[1].driver).toBe("Charles Leclerc");
   });
+
+  it("lit encore qualyResults dans une ancienne réponse", async () => {
+    stubFetch({
+      "/qualy": {
+        body: { races: { qualyResults: [qualyFixture.races.results[0]] } },
+      },
+    });
+
+    const { results } = await fetchQualifyingResults("2024", "1");
+    expect(results).toMatchObject([
+      { driver: "Max Verstappen", position: "1" },
+    ]);
+  });
 });
 
 describe("fetchRaceResults", () => {
+  it("reprend la grille numérique et traite les positions nulles", async () => {
+    stubFetch({ "/race": { body: raceResultFixture } });
+
+    const race = await fetchRaceResults("2025", "21");
+
+    expect(race?.results).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ driver: "Alex Albon", grid: "12" }),
+        expect.objectContaining({ driver: "Max Verstappen", grid: "-" }),
+        expect.objectContaining({
+          driver: "Gabriel Bortoleto",
+          position: "-",
+          grid: "18",
+        }),
+      ]),
+    );
+  });
+
+  it("lit l'ancienne grille uniquement quand gridPosition est absent", async () => {
+    stubFetch({
+      "/race": {
+        body: {
+          races: {
+            results: [{ grid: "4" }, { grid: "4", gridPosition: null }],
+          },
+        },
+      },
+    });
+
+    const race = await fetchRaceResults("2025", "21");
+    expect(race?.results.map((result) => result.grid)).toEqual(["4", "-"]);
+  });
+
   it("classe premier le vrai meilleur tour", async () => {
     stubFetch({ "/race": { body: raceResultFixture } });
 
@@ -175,8 +222,7 @@ describe("fetchRaceResults", () => {
   });
 
   it("accepte un circuit renvoyé comme tableau d'un élément", async () => {
-    // L'API renvoie `circuit` en objet sur /last, en tableau sur une manche
-    // explicite : les deux formes doivent produire le même résultat.
+    // Les anciennes réponses d'une manche ont encore cette forme en cache.
     stubFetch({
       "/race": {
         body: {
@@ -235,13 +281,26 @@ describe("fetchSprintResults", () => {
   it("mappe les résultats du sprint", async () => {
     stubFetch({ "/sprint/race": { body: sprintFixture } });
 
-    const { results } = await fetchSprintResults("2025", "1");
+    const { results } = await fetchSprintResults("2024", "5");
 
     expect(results).toHaveLength(20);
     expect(results[0].driver).toBe("Max Verstappen");
     expect(results[0].position).toBe("1");
     expect(results[0].grid).toBe("4");
     expect(results[0].points).toBe("8");
+  });
+
+  it("lit encore sprintRaceResults dans une ancienne réponse", async () => {
+    stubFetch({
+      "/sprint/race": {
+        body: {
+          races: { sprintRaceResults: [sprintFixture.races.results[0]] },
+        },
+      },
+    });
+
+    const { results } = await fetchSprintResults("2024", "5");
+    expect(results).toMatchObject([{ driver: "Max Verstappen", grid: "4" }]);
   });
 
   it("renvoie une liste vide sur un 404 plutôt que de lever", async () => {

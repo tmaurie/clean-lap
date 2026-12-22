@@ -161,6 +161,11 @@ test("une manche passée affiche son classement complet", async ({ page }) => {
   await expect(raceTable).toBeVisible();
   // 20 pilotes au départ à Bahreïn 2024.
   await expect(raceTable.locator("tbody tr")).toHaveCount(20);
+  await expect(
+    raceTable.getByRole("row", { name: /sergio p[eé]rez/i }).getByRole("cell", {
+      name: /^5\s*\(\+3\)$/,
+    }),
+  ).toBeVisible();
 
   expect(errors, "erreurs console sur /results/2024/1").toEqual([]);
 });
@@ -177,6 +182,25 @@ test("l'onglet Qualifications charge ses propres résultats", async ({
     qualifyingTable.getByRole("columnheader", { name: "Q3" }),
   ).toBeVisible();
   await expect(qualifyingTable.locator("tbody tr")).toHaveCount(20);
+});
+
+test("l'onglet Sprint affiche le classement et la grille de départ", async ({
+  page,
+}) => {
+  await page.goto("/results/2024/5");
+  await page.getByRole("tab", { name: "Sprint", exact: true }).click();
+
+  const sprintTable = page.getByRole("table", {
+    name: /classement de la course sprint/i,
+  });
+  await expect(sprintTable.locator("tbody tr")).toHaveCount(20);
+  await expect(
+    sprintTable
+      .getByRole("row", { name: /max verstappen/i })
+      .getByRole("cell", {
+        name: /^4\s*\(\+3\)$/,
+      }),
+  ).toBeVisible();
 });
 
 test("le week-end détaille ses sessions ou renvoie au calendrier", async ({

@@ -15,6 +15,7 @@ import type {
   ApiRaceResponse,
   ApiScheduleEntry,
   ApiSeasonResponse,
+  ApiSprintResult,
 } from "@/lib/api/types";
 import { circuitLengthMeters, normalizeCircuit } from "@/lib/api/types";
 
@@ -191,13 +192,8 @@ export async function fetchRaceResults(
   );
   if (json === null) return null;
 
-  const race = json?.races;
-  // f1api.dev returns `circuit` as a single-element array when queried by an
-  // explicit round number, but as a plain object for "last" or the season
-  // list endpoint. Normalize so both shapes work.
-  const circuit = Array.isArray(race?.circuit)
-    ? race.circuit[0]
-    : race?.circuit;
+  const race = json.races;
+  const circuit = normalizeCircuit(race?.circuit);
   const results = race?.results ?? [];
   const bestFastestLap = fastestLapTimeMs(results.map((r) => r.fastLap));
 
@@ -234,7 +230,11 @@ export async function fetchRaceResults(
               averageSpeed: r.fastLapSpeed ?? "-",
             }
           : undefined,
-        grid: r.grid?.toString() ?? "-",
+        grid:
+          (r.gridPosition === undefined
+            ? r.grid
+            : r.gridPosition
+          )?.toString() ?? "-",
       }),
     ),
   };
@@ -250,13 +250,14 @@ export async function fetchSprintResults(
   // resolved value ourselves instead, regardless of the underlying status.
   return unstable_cache(
     async () => {
-      const json = await fetchApiOrNull<ApiRaceResponse>(
+      const json = await fetchApiOrNull<ApiRaceResponse<ApiSprintResult>>(
         `${API_BASE_URL}/${season}/${round}/sprint/race`,
         { season },
       );
       if (json === null) return { results: [] };
 
-      const results = json?.races?.sprintRaceResults ?? [];
+      const results =
+        json.races?.results ?? json.races?.sprintRaceResults ?? [];
 
       return {
         results: results.map(
@@ -286,7 +287,7 @@ export async function fetchFreePracticeResults(
   // and 404s never hit the fetch Data Cache, so cache the value ourselves.
   return unstable_cache(
     async () => {
-      const json = await fetchApiOrNull<ApiRaceResponse>(
+      const json = await fetchApiOrNull<ApiRaceResponse<ApiFreePracticeResult>>(
         `${API_BASE_URL}/${season}/${round}/${session}`,
         { season },
       );
@@ -315,11 +316,11 @@ export async function fetchQualifyingResults(
 }> {
   // Comme pour le sprint et les essais : une qualif non publiée renvoie 404,
   // ce qui n'est pas une raison de casser la page.
-  const json = await fetchApiOrNull<ApiRaceResponse>(
+  const json = await fetchApiOrNull<ApiRaceResponse<ApiQualyResult>>(
     `${API_BASE_URL}/${season}/${round}/qualy`,
     { season },
   );
-  const results = json?.races?.qualyResults ?? [];
+  const results = json?.races?.results ?? json?.races?.qualyResults ?? [];
 
   return {
     results: mapQualifyingResults(results),
