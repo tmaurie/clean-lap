@@ -27,7 +27,11 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next/e2e-season/types/**/*.ts",
+    ".next/e2e-offseason/types/**/*.ts",
+    ".next/e2e-season/dev/types/**/*.ts",
+    ".next/e2e-offseason/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

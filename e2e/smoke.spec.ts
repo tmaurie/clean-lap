@@ -1,4 +1,6 @@
-import { expect, test, type ConsoleMessage, type Page } from "@playwright/test";
+import type { ConsoleMessage, Page } from "@playwright/test";
+
+import { expect, fixtureYear, test } from "./test";
 
 declare global {
   interface Window {
@@ -11,15 +13,6 @@ declare global {
  * et ne produire aucune erreur en console. Le dernier point n'est pas
  * décoratif : c'est ce qui attrape les erreurs d'hydratation, invisibles à
  * l'œil nu et jamais couvertes par les tests unitaires.
- *
- * ⚠️ Limite connue, vérifiée : sous le volume de requêtes de la suite complète,
- * f1api.dev finit par répondre **403 Forbidden** — y compris sur des URL
- * valides. Les trois tests de 404 (`/results/{saison}/999`,
- * `/teams/{inconnue}`, `/circuits/{inconnu}`) tombent alors à 500, parce qu'un
- * 403 est une vraie panne amont et non un « ça n'existe pas » : le distinguer
- * est exactement ce que fait `fetchApiOrNull`, et il a raison de le faire.
- * Joués isolément, ces trois tests passent. C'est pourquoi la CI donne
- * `retries: 2` à ce job et le sépare de lint / types / build.
  */
 
 /** Bruit indépendant du code applicatif (extensions, ressources annexes). */
@@ -47,44 +40,20 @@ function watchForErrors(page: Page) {
   return errors;
 }
 
-function noUpcomingRace(page: Page) {
-  return page.getByText("Aucune course à venir pour le moment.", {
-    exact: true,
-  });
-}
-
-function mainContent(page: Page, path: string) {
-  const heading = page.getByRole("main").getByRole("heading", { level: 1 });
-  return path === "/" ? heading.or(noUpcomingRace(page)) : heading;
+function mainHeading(page: Page) {
+  return page.getByRole("main").getByRole("heading", { level: 1 });
 }
 
 function weekendCalendarLink(page: Page) {
   return page.getByRole("link", { name: /ajouter le week-end à mon agenda/i });
 }
 
-async function openWeekend(page: Page): Promise<boolean> {
+async function openWeekend(page: Page) {
   const response = await page.goto("/weekend");
   expect(response?.status()).toBe(200);
-
-  const emptyState = page.getByRole("heading", {
-    level: 1,
-    name: /^aucun week-end en cours$/i,
-  });
-  const schedule = page.getByText("Déroulé du week-end", { exact: true });
-  await expect(emptyState.or(schedule)).toBeVisible();
-
-  if (await emptyState.isVisible()) {
-    await expect(
-      page.getByRole("main").getByRole("link", { name: /voir le calendrier/i }),
-    ).toHaveAttribute("href", "/calendar");
-    await expect(weekendCalendarLink(page)).toHaveCount(0);
-    await expect(
-      page.getByRole("button", { name: /me prévenir|désactiver le rappel/i }),
-    ).toHaveCount(0);
-    return false;
-  }
-
-  return true;
+  await expect(
+    page.getByText("Déroulé du week-end", { exact: true }),
+  ).toBeVisible();
 }
 
 const ROUTES = [
@@ -109,7 +78,7 @@ test.describe("routes principales", () => {
       const response = await page.goto(route.path);
       expect(response?.status(), `statut HTTP de ${route.path}`).toBe(200);
 
-      const content = mainContent(page, route.path);
+      const content = mainHeading(page);
       await expect(content).toBeVisible();
 
       if ("heading" in route && route.heading) {
@@ -138,13 +107,8 @@ test("l'état de la prochaine course s'affiche sans erreur d'hydratation", async
   // Le compte à rebours est le composant qui provoquait le mismatch
   // d'hydratation : on vérifie qu'il finit par afficher de vrais chiffres.
   const countdown = page.locator("[data-countdown]");
-  const raceOver = page.getByText("C'est l'heure de la course");
-
-  await expect(countdown.or(raceOver).or(noUpcomingRace(page))).toBeVisible();
-
-  if (await countdown.isVisible()) {
-    await expect(countdown).not.toContainText("--", { timeout: 20_000 });
-  }
+  await expect(countdown).toBeVisible();
+  await expect(countdown).not.toContainText("--");
 
   expect(errors, "erreurs console sur la home").toEqual([]);
 });
@@ -203,19 +167,15 @@ test("l'onglet Sprint affiche le classement et la grille de départ", async ({
   ).toBeVisible();
 });
 
-test("le week-end détaille ses sessions ou renvoie au calendrier", async ({
-  page,
-}) => {
+test("le week-end détaille ses sessions", async ({ page }) => {
   const errors = watchForErrors(page);
 
-  if (await openWeekend(page)) {
-    // Un week-end a au moins les essais, les qualifications et la course.
-    const timeline = page.getByRole("listitem").filter({ hasText: "Course" });
-    await expect(timeline.first()).toBeVisible();
+  await openWeekend(page);
+  const timeline = page.getByRole("listitem").filter({ hasText: "Course" });
+  await expect(timeline.first()).toBeVisible();
 
-    const statuses = page.getByText(/^(Terminé|En direct|À venir)$/);
-    expect(await statuses.count()).toBeGreaterThanOrEqual(3);
-  }
+  const statuses = page.getByText(/^(Terminé|En direct|À venir)$/);
+  expect(await statuses.count()).toBeGreaterThanOrEqual(3);
 
   expect(errors, "erreurs console sur /weekend").toEqual([]);
 });
@@ -224,8 +184,6 @@ test("le CTA de la home mène au week-end", async ({ page }) => {
   await page.goto("/");
 
   const cta = page.getByRole("link", { name: /voir le week-end/i });
-  test.skip(!(await cta.isVisible()), "pas de course à venir : CTA absent");
-
   await cta.click();
   await expect(page).toHaveURL(/\/weekend$/);
 });
@@ -389,10 +347,8 @@ test.describe("rappel avant la course", () => {
     page,
     request,
   }) => {
-    // La première manche de 2024 garde l'export vérifiable en fin de saison.
-    const href = (await openWeekend(page))
-      ? await hrefAgenda(page)
-      : "/api/calendar?season=2024&round=1";
+    await openWeekend(page);
+    const href = await hrefAgenda(page);
     expect(href).toMatch(/^\/api\/calendar\?season=\d{4}&round=\d+$/);
 
     const response = await request.get(href);
@@ -429,9 +385,10 @@ test.describe("rappel avant la course", () => {
   test("permission refusée : pas de bouton, mais l'agenda reste proposé", async ({
     page,
   }) => {
-    // C'est l'état réel d'un Chromium sans interface, et celui d'un visiteur
-    // qui a bloqué le site : la fonctionnalité doit rester utile.
-    if (!(await openWeekend(page))) return;
+    await page.addInitScript(() => {
+      Object.defineProperty(Notification, "permission", { value: "denied" });
+    });
+    await openWeekend(page);
 
     await expect(
       page.getByRole("button", { name: /me prévenir/i }),
@@ -442,7 +399,7 @@ test.describe("rappel avant la course", () => {
 
   test("le bouton de rappel bascule et se souvient", async ({ page }) => {
     await page.addInitScript(bouchonNotifications);
-    if (!(await openWeekend(page))) return;
+    await openWeekend(page);
 
     const bouton = page.getByRole("button", { name: /me prévenir/i });
     await expect(bouton).toBeVisible();
@@ -468,7 +425,7 @@ test.describe("rappel avant la course", () => {
     request,
   }) => {
     // On lit le départ réel dans le fichier que la page elle-même publie.
-    if (!(await openWeekend(page))) return;
+    await openWeekend(page);
     const ics = await (await request.get(await hrefAgenda(page))).text();
     const course = ics
       .split("BEGIN:VEVENT")
@@ -482,9 +439,7 @@ test.describe("rappel avant la course", () => {
 
     await page.addInitScript(bouchonNotifications);
     // Deux heures avant : hors de la fenêtre, rien ne doit partir.
-    await page.clock.install({
-      time: new Date(depart.getTime() - 2 * 3600_000),
-    });
+    await page.clock.setSystemTime(new Date(depart.getTime() - 2 * 3600_000));
     await page.goto("/weekend");
 
     await page.getByRole("button", { name: /me prévenir/i }).click();
@@ -540,7 +495,7 @@ test.describe("liste des saisons", () => {
 
     // La page arrivait vide puis se remplissait : rien n'était indexable.
     expect(html).toContain("Champion pilote");
-    expect(html).toContain(String(new Date().getFullYear()));
+    expect(html).toContain(String(fixtureYear));
   });
 
   test("« charger plus » passe par le proxy et ajoute une page", async ({
@@ -823,10 +778,7 @@ test.describe("optimisations", () => {
     await page.goto("/");
 
     const countdown = page.locator("[data-countdown]");
-    test.skip(
-      !(await countdown.isVisible()),
-      "pas de course à venir : pas de compte à rebours",
-    );
+    await expect(countdown).toBeVisible();
 
     const seconds = () =>
       countdown.locator("span.font-mono").last().innerText();
@@ -847,7 +799,7 @@ test.describe("optimisations", () => {
 
     await setHidden(true);
     const avant = await seconds();
-    await page.waitForTimeout(3000);
+    await page.clock.runFor(3000);
 
     expect(await seconds(), "valeur figée tant que la page est masquée").toBe(
       avant,
@@ -896,9 +848,10 @@ test.describe("rendu serveur", () => {
   }) => {
     await page.goto("/standings?season=1066");
 
-    const annee = new Date().getFullYear();
     await expect(
-      page.locator("main").getByText(`Championnat du monde — Saison ${annee}`),
+      page
+        .locator("main")
+        .getByText(`Championnat du monde — Saison ${fixtureYear}`),
     ).toBeVisible();
   });
 
@@ -959,7 +912,7 @@ test.describe("SEO", () => {
     for (const route of ["/weekend", "/calendar", "/standings", "/drivers"]) {
       expect(xml, `sitemap contient ${route}`).toContain(route);
     }
-    expect(xml).toContain(`/results/${new Date().getFullYear()}`);
+    expect(xml).toContain(`/results/${fixtureYear}`);
   });
 });
 
@@ -1098,7 +1051,7 @@ test.describe("mise en page mobile", () => {
         await page.goto(route);
         // Une page blanche ne déborde jamais : on refuse de conclure sur une
         // page qui n'a pas rendu.
-        await expect(mainContent(page, route)).toBeVisible();
+        await expect(mainHeading(page)).toBeVisible();
 
         const { scrollWidth, innerWidth, coupable } = await page.evaluate(
           () => {
@@ -1250,6 +1203,14 @@ test.describe("circuits", () => {
     const response = await page.goto("/circuits/circuit-inexistant");
 
     expect(response?.status()).toBe(404);
+  });
+
+  test("un 429 de l'API signale une panne plutôt qu'un circuit inconnu", async ({
+    request,
+  }) => {
+    const response = await request.get("/circuits/api-saturee");
+
+    expect(response.status()).toBe(500);
   });
 
   test("l'index liste les circuits et mène aux fiches", async ({ page }) => {

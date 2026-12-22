@@ -1,0 +1,3338 @@
+{
+  "1991": {
+    "rounds": [
+      {
+        "raceId": "phoenix_1991",
+        "round": 1
+      },
+      {
+        "raceId": "interlagos_1991",
+        "round": 2
+      },
+      {
+        "raceId": "imola_1991",
+        "round": 3
+      },
+      {
+        "raceId": "monaco_1991",
+        "round": 4
+      },
+      {
+        "raceId": "villeneuve_1991",
+        "round": 5
+      },
+      {
+        "raceId": "rodriguez_1991",
+        "round": 6
+      },
+      {
+        "raceId": "magny_cours_1991",
+        "round": 7
+      },
+      {
+        "raceId": "silverstone_1991",
+        "round": 8
+      },
+      {
+        "raceId": "hockenheimring_1991",
+        "round": 9
+      },
+      {
+        "raceId": "hungaroring_1991",
+        "round": 10
+      },
+      {
+        "raceId": "spa_1991",
+        "round": 11
+      },
+      {
+        "raceId": "monza_1991",
+        "round": 12
+      },
+      {
+        "raceId": "estoril_1991",
+        "round": 13
+      },
+      {
+        "raceId": "catalunya_1991",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_1991",
+        "round": 15
+      },
+      {
+        "raceId": "adelaide_1991",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Ayrton",
+        "surname": "Senna",
+        "nationality": "Brazil"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "McLaren Formula 1 Team"
+      }
+    }
+  },
+  "1992": {
+    "rounds": [
+      {
+        "raceId": "kyalami_1992",
+        "round": 1
+      },
+      {
+        "raceId": "rodriguez_1992",
+        "round": 2
+      },
+      {
+        "raceId": "interlagos_1992",
+        "round": 3
+      },
+      {
+        "raceId": "catalunya_1992",
+        "round": 4
+      },
+      {
+        "raceId": "imola_1992",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_1992",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_1992",
+        "round": 7
+      },
+      {
+        "raceId": "magny_cours_1992",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_1992",
+        "round": 9
+      },
+      {
+        "raceId": "hockenheimring_1992",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_1992",
+        "round": 11
+      },
+      {
+        "raceId": "spa_1992",
+        "round": 12
+      },
+      {
+        "raceId": "monza_1992",
+        "round": 13
+      },
+      {
+        "raceId": "estoril_1992",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_1992",
+        "round": 15
+      },
+      {
+        "raceId": "adelaide_1992",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Nigel",
+        "surname": "Mansell",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Williams Racing"
+      }
+    }
+  },
+  "1993": {
+    "rounds": [
+      {
+        "raceId": "kyalami_1993",
+        "round": 1
+      },
+      {
+        "raceId": "interlagos_1993",
+        "round": 2
+      },
+      {
+        "raceId": "donington_1993",
+        "round": 3
+      },
+      {
+        "raceId": "imola_1993",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_1993",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_1993",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_1993",
+        "round": 7
+      },
+      {
+        "raceId": "magny_cours_1993",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_1993",
+        "round": 9
+      },
+      {
+        "raceId": "hockenheimring_1993",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_1993",
+        "round": 11
+      },
+      {
+        "raceId": "spa_1993",
+        "round": 12
+      },
+      {
+        "raceId": "monza_1993",
+        "round": 13
+      },
+      {
+        "raceId": "estoril_1993",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_1993",
+        "round": 15
+      },
+      {
+        "raceId": "adelaide_1993",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Alain",
+        "surname": "Prost",
+        "nationality": "France"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Williams Racing"
+      }
+    }
+  },
+  "1994": {
+    "rounds": [
+      {
+        "raceId": "interlagos_1994",
+        "round": 1
+      },
+      {
+        "raceId": "okayama_1994",
+        "round": 2
+      },
+      {
+        "raceId": "imola_1994",
+        "round": 3
+      },
+      {
+        "raceId": "monaco_1994",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_1994",
+        "round": 5
+      },
+      {
+        "raceId": "villeneuve_1994",
+        "round": 6
+      },
+      {
+        "raceId": "magny_cours_1994",
+        "round": 7
+      },
+      {
+        "raceId": "silverstone_1994",
+        "round": 8
+      },
+      {
+        "raceId": "hockenheimring_1994",
+        "round": 9
+      },
+      {
+        "raceId": "hungaroring_1994",
+        "round": 10
+      },
+      {
+        "raceId": "spa_1994",
+        "round": 11
+      },
+      {
+        "raceId": "monza_1994",
+        "round": 12
+      },
+      {
+        "raceId": "estoril_1994",
+        "round": 13
+      },
+      {
+        "raceId": "jerez_1994",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_1994",
+        "round": 15
+      },
+      {
+        "raceId": "adelaide_1994",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Michael",
+        "surname": "Schumacher",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Williams Racing"
+      }
+    }
+  },
+  "1995": {
+    "rounds": [
+      {
+        "raceId": "interlagos_1995",
+        "round": 1
+      },
+      {
+        "raceId": "galvez_1995",
+        "round": 2
+      },
+      {
+        "raceId": "imola_1995",
+        "round": 3
+      },
+      {
+        "raceId": "catalunya_1995",
+        "round": 4
+      },
+      {
+        "raceId": "monaco_1995",
+        "round": 5
+      },
+      {
+        "raceId": "villeneuve_1995",
+        "round": 6
+      },
+      {
+        "raceId": "magny_cours_1995",
+        "round": 7
+      },
+      {
+        "raceId": "silverstone_1995",
+        "round": 8
+      },
+      {
+        "raceId": "hockenheimring_1995",
+        "round": 9
+      },
+      {
+        "raceId": "hungaroring_1995",
+        "round": 10
+      },
+      {
+        "raceId": "spa_1995",
+        "round": 11
+      },
+      {
+        "raceId": "monza_1995",
+        "round": 12
+      },
+      {
+        "raceId": "estoril_1995",
+        "round": 13
+      },
+      {
+        "raceId": "nurburgring_1995",
+        "round": 14
+      },
+      {
+        "raceId": "okayama_1995",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_1995",
+        "round": 16
+      },
+      {
+        "raceId": "adelaide_1995",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Michael",
+        "surname": "Schumacher",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Benetton"
+      }
+    }
+  },
+  "1996": {
+    "rounds": [
+      {
+        "raceId": "albert_park_1996",
+        "round": 1
+      },
+      {
+        "raceId": "interlagos_1996",
+        "round": 2
+      },
+      {
+        "raceId": "galvez_1996",
+        "round": 3
+      },
+      {
+        "raceId": "nurburgring_1996",
+        "round": 4
+      },
+      {
+        "raceId": "imola_1996",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_1996",
+        "round": 6
+      },
+      {
+        "raceId": "catalunya_1996",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_1996",
+        "round": 8
+      },
+      {
+        "raceId": "magny_cours_1996",
+        "round": 9
+      },
+      {
+        "raceId": "silverstone_1996",
+        "round": 10
+      },
+      {
+        "raceId": "hockenheimring_1996",
+        "round": 11
+      },
+      {
+        "raceId": "hungaroring_1996",
+        "round": 12
+      },
+      {
+        "raceId": "spa_1996",
+        "round": 13
+      },
+      {
+        "raceId": "monza_1996",
+        "round": 14
+      },
+      {
+        "raceId": "estoril_1996",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_1996",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Damon",
+        "surname": "Hill",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Williams Racing"
+      }
+    }
+  },
+  "1997": {
+    "rounds": [
+      {
+        "raceId": "albert_park_1997",
+        "round": 1
+      },
+      {
+        "raceId": "interlagos_1997",
+        "round": 2
+      },
+      {
+        "raceId": "galvez_1997",
+        "round": 3
+      },
+      {
+        "raceId": "imola_1997",
+        "round": 4
+      },
+      {
+        "raceId": "monaco_1997",
+        "round": 5
+      },
+      {
+        "raceId": "catalunya_1997",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_1997",
+        "round": 7
+      },
+      {
+        "raceId": "magny_cours_1997",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_1997",
+        "round": 9
+      },
+      {
+        "raceId": "hockenheimring_1997",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_1997",
+        "round": 11
+      },
+      {
+        "raceId": "spa_1997",
+        "round": 12
+      },
+      {
+        "raceId": "monza_1997",
+        "round": 13
+      },
+      {
+        "raceId": "red_bull_ring_1997",
+        "round": 14
+      },
+      {
+        "raceId": "nurburgring_1997",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_1997",
+        "round": 16
+      },
+      {
+        "raceId": "jerez_1997",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Jacques",
+        "surname": "Villeneuve",
+        "nationality": "Canada"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Williams Racing"
+      }
+    }
+  },
+  "1998": {
+    "rounds": [
+      {
+        "raceId": "albert_park_1998",
+        "round": 1
+      },
+      {
+        "raceId": "interlagos_1998",
+        "round": 2
+      },
+      {
+        "raceId": "galvez_1998",
+        "round": 3
+      },
+      {
+        "raceId": "imola_1998",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_1998",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_1998",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_1998",
+        "round": 7
+      },
+      {
+        "raceId": "magny_cours_1998",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_1998",
+        "round": 9
+      },
+      {
+        "raceId": "red_bull_ring_1998",
+        "round": 10
+      },
+      {
+        "raceId": "hockenheimring_1998",
+        "round": 11
+      },
+      {
+        "raceId": "hungaroring_1998",
+        "round": 12
+      },
+      {
+        "raceId": "spa_1998",
+        "round": 13
+      },
+      {
+        "raceId": "monza_1998",
+        "round": 14
+      },
+      {
+        "raceId": "nurburgring_1998",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_1998",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Mika",
+        "surname": "Häkkinen",
+        "nationality": "Finland"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "McLaren Formula 1 Team"
+      }
+    }
+  },
+  "1999": {
+    "rounds": [
+      {
+        "raceId": "albert_park_1999",
+        "round": 1
+      },
+      {
+        "raceId": "interlagos_1999",
+        "round": 2
+      },
+      {
+        "raceId": "imola_1999",
+        "round": 3
+      },
+      {
+        "raceId": "monaco_1999",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_1999",
+        "round": 5
+      },
+      {
+        "raceId": "villeneuve_1999",
+        "round": 6
+      },
+      {
+        "raceId": "magny_cours_1999",
+        "round": 7
+      },
+      {
+        "raceId": "silverstone_1999",
+        "round": 8
+      },
+      {
+        "raceId": "red_bull_ring_1999",
+        "round": 9
+      },
+      {
+        "raceId": "hockenheimring_1999",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_1999",
+        "round": 11
+      },
+      {
+        "raceId": "spa_1999",
+        "round": 12
+      },
+      {
+        "raceId": "monza_1999",
+        "round": 13
+      },
+      {
+        "raceId": "nurburgring_1999",
+        "round": 14
+      },
+      {
+        "raceId": "sepang_1999",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_1999",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Mika",
+        "surname": "Häkkinen",
+        "nationality": "Finland"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2000": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2000",
+        "round": 1
+      },
+      {
+        "raceId": "interlagos_2000",
+        "round": 2
+      },
+      {
+        "raceId": "imola_2000",
+        "round": 3
+      },
+      {
+        "raceId": "silverstone_2000",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2000",
+        "round": 5
+      },
+      {
+        "raceId": "nurburgring_2000",
+        "round": 6
+      },
+      {
+        "raceId": "monaco_2000",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_2000",
+        "round": 8
+      },
+      {
+        "raceId": "magny_cours_2000",
+        "round": 9
+      },
+      {
+        "raceId": "red_bull_ring_2000",
+        "round": 10
+      },
+      {
+        "raceId": "hockenheimring_2000",
+        "round": 11
+      },
+      {
+        "raceId": "hungaroring_2000",
+        "round": 12
+      },
+      {
+        "raceId": "spa_2000",
+        "round": 13
+      },
+      {
+        "raceId": "monza_2000",
+        "round": 14
+      },
+      {
+        "raceId": "indianapolis_2000",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_2000",
+        "round": 16
+      },
+      {
+        "raceId": "sepang_2000",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Michael",
+        "surname": "Schumacher",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2001": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2001",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2001",
+        "round": 2
+      },
+      {
+        "raceId": "interlagos_2001",
+        "round": 3
+      },
+      {
+        "raceId": "imola_2001",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2001",
+        "round": 5
+      },
+      {
+        "raceId": "red_bull_ring_2001",
+        "round": 6
+      },
+      {
+        "raceId": "monaco_2001",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_2001",
+        "round": 8
+      },
+      {
+        "raceId": "nurburgring_2001",
+        "round": 9
+      },
+      {
+        "raceId": "magny_cours_2001",
+        "round": 10
+      },
+      {
+        "raceId": "silverstone_2001",
+        "round": 11
+      },
+      {
+        "raceId": "hockenheimring_2001",
+        "round": 12
+      },
+      {
+        "raceId": "hungaroring_2001",
+        "round": 13
+      },
+      {
+        "raceId": "spa_2001",
+        "round": 14
+      },
+      {
+        "raceId": "monza_2001",
+        "round": 15
+      },
+      {
+        "raceId": "indianapolis_2001",
+        "round": 16
+      },
+      {
+        "raceId": "suzuka_2001",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Michael",
+        "surname": "Schumacher",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2002": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2002",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2002",
+        "round": 2
+      },
+      {
+        "raceId": "interlagos_2002",
+        "round": 3
+      },
+      {
+        "raceId": "imola_2002",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2002",
+        "round": 5
+      },
+      {
+        "raceId": "red_bull_ring_2002",
+        "round": 6
+      },
+      {
+        "raceId": "monaco_2002",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_2002",
+        "round": 8
+      },
+      {
+        "raceId": "nurburgring_2002",
+        "round": 9
+      },
+      {
+        "raceId": "silverstone_2002",
+        "round": 10
+      },
+      {
+        "raceId": "magny_cours_2002",
+        "round": 11
+      },
+      {
+        "raceId": "hockenheimring_2002",
+        "round": 12
+      },
+      {
+        "raceId": "hungaroring_2002",
+        "round": 13
+      },
+      {
+        "raceId": "spa_2002",
+        "round": 14
+      },
+      {
+        "raceId": "monza_2002",
+        "round": 15
+      },
+      {
+        "raceId": "indianapolis_2002",
+        "round": 16
+      },
+      {
+        "raceId": "suzuka_2002",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Michael",
+        "surname": "Schumacher",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2003": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2003",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2003",
+        "round": 2
+      },
+      {
+        "raceId": "interlagos_2003",
+        "round": 3
+      },
+      {
+        "raceId": "imola_2003",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2003",
+        "round": 5
+      },
+      {
+        "raceId": "red_bull_ring_2003",
+        "round": 6
+      },
+      {
+        "raceId": "monaco_2003",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_2003",
+        "round": 8
+      },
+      {
+        "raceId": "nurburgring_2003",
+        "round": 9
+      },
+      {
+        "raceId": "magny_cours_2003",
+        "round": 10
+      },
+      {
+        "raceId": "silverstone_2003",
+        "round": 11
+      },
+      {
+        "raceId": "hockenheimring_2003",
+        "round": 12
+      },
+      {
+        "raceId": "hungaroring_2003",
+        "round": 13
+      },
+      {
+        "raceId": "monza_2003",
+        "round": 14
+      },
+      {
+        "raceId": "indianapolis_2003",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_2003",
+        "round": 16
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Michael",
+        "surname": "Schumacher",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2004": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2004",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2004",
+        "round": 2
+      },
+      {
+        "raceId": "bahrain_2004",
+        "round": 3
+      },
+      {
+        "raceId": "imola_2004",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2004",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2004",
+        "round": 6
+      },
+      {
+        "raceId": "nurburgring_2004",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_2004",
+        "round": 8
+      },
+      {
+        "raceId": "indianapolis_2004",
+        "round": 9
+      },
+      {
+        "raceId": "magny_cours_2004",
+        "round": 10
+      },
+      {
+        "raceId": "silverstone_2004",
+        "round": 11
+      },
+      {
+        "raceId": "hockenheimring_2004",
+        "round": 12
+      },
+      {
+        "raceId": "hungaroring_2004",
+        "round": 13
+      },
+      {
+        "raceId": "spa_2004",
+        "round": 14
+      },
+      {
+        "raceId": "monza_2004",
+        "round": 15
+      },
+      {
+        "raceId": "shanghai_2004",
+        "round": 16
+      },
+      {
+        "raceId": "suzuka_2004",
+        "round": 17
+      },
+      {
+        "raceId": "interlagos_2004",
+        "round": 18
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Michael",
+        "surname": "Schumacher",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2005": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2005",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2005",
+        "round": 2
+      },
+      {
+        "raceId": "bahrain_2005",
+        "round": 3
+      },
+      {
+        "raceId": "imola_2005",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2005",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2005",
+        "round": 6
+      },
+      {
+        "raceId": "nurburgring_2005",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_2005",
+        "round": 8
+      },
+      {
+        "raceId": "indianapolis_2005",
+        "round": 9
+      },
+      {
+        "raceId": "magny_cours_2005",
+        "round": 10
+      },
+      {
+        "raceId": "silverstone_2005",
+        "round": 11
+      },
+      {
+        "raceId": "hockenheimring_2005",
+        "round": 12
+      },
+      {
+        "raceId": "hungaroring_2005",
+        "round": 13
+      },
+      {
+        "raceId": "istanbul_2005",
+        "round": 14
+      },
+      {
+        "raceId": "monza_2005",
+        "round": 15
+      },
+      {
+        "raceId": "spa_2005",
+        "round": 16
+      },
+      {
+        "raceId": "interlagos_2005",
+        "round": 17
+      },
+      {
+        "raceId": "suzuka_2005",
+        "round": 18
+      },
+      {
+        "raceId": "shanghai_2005",
+        "round": 19
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Fernando",
+        "surname": "Alonso",
+        "nationality": "Spain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Renault"
+      }
+    }
+  },
+  "2006": {
+    "rounds": [
+      {
+        "raceId": "bahrain_2006",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2006",
+        "round": 2
+      },
+      {
+        "raceId": "albert_park_2006",
+        "round": 3
+      },
+      {
+        "raceId": "imola_2006",
+        "round": 4
+      },
+      {
+        "raceId": "nurburgring_2006",
+        "round": 5
+      },
+      {
+        "raceId": "catalunya_2006",
+        "round": 6
+      },
+      {
+        "raceId": "monaco_2006",
+        "round": 7
+      },
+      {
+        "raceId": "silverstone_2006",
+        "round": 8
+      },
+      {
+        "raceId": "villeneuve_2006",
+        "round": 9
+      },
+      {
+        "raceId": "indianapolis_2006",
+        "round": 10
+      },
+      {
+        "raceId": "magny_cours_2006",
+        "round": 11
+      },
+      {
+        "raceId": "hockenheimring_2006",
+        "round": 12
+      },
+      {
+        "raceId": "hungaroring_2006",
+        "round": 13
+      },
+      {
+        "raceId": "istanbul_2006",
+        "round": 14
+      },
+      {
+        "raceId": "monza_2006",
+        "round": 15
+      },
+      {
+        "raceId": "shanghai_2006",
+        "round": 16
+      },
+      {
+        "raceId": "suzuka_2006",
+        "round": 17
+      },
+      {
+        "raceId": "interlagos_2006",
+        "round": 18
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Fernando",
+        "surname": "Alonso",
+        "nationality": "Spain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Renault"
+      }
+    }
+  },
+  "2007": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2007",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2007",
+        "round": 2
+      },
+      {
+        "raceId": "bahrain_2007",
+        "round": 3
+      },
+      {
+        "raceId": "catalunya_2007",
+        "round": 4
+      },
+      {
+        "raceId": "monaco_2007",
+        "round": 5
+      },
+      {
+        "raceId": "villeneuve_2007",
+        "round": 6
+      },
+      {
+        "raceId": "indianapolis_2007",
+        "round": 7
+      },
+      {
+        "raceId": "magny_cours_2007",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_2007",
+        "round": 9
+      },
+      {
+        "raceId": "nurburgring_2007",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_2007",
+        "round": 11
+      },
+      {
+        "raceId": "istanbul_2007",
+        "round": 12
+      },
+      {
+        "raceId": "monza_2007",
+        "round": 13
+      },
+      {
+        "raceId": "spa_2007",
+        "round": 14
+      },
+      {
+        "raceId": "fuji_2007",
+        "round": 15
+      },
+      {
+        "raceId": "shanghai_2007",
+        "round": 16
+      },
+      {
+        "raceId": "interlagos_2007",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Kimi",
+        "surname": "Räikkönen",
+        "nationality": "Finland"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2008": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2008",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2008",
+        "round": 2
+      },
+      {
+        "raceId": "bahrain_2008",
+        "round": 3
+      },
+      {
+        "raceId": "catalunya_2008",
+        "round": 4
+      },
+      {
+        "raceId": "istanbul_2008",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2008",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2008",
+        "round": 7
+      },
+      {
+        "raceId": "magny_cours_2008",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_2008",
+        "round": 9
+      },
+      {
+        "raceId": "hockenheimring_2008",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_2008",
+        "round": 11
+      },
+      {
+        "raceId": "valencia_2008",
+        "round": 12
+      },
+      {
+        "raceId": "spa_2008",
+        "round": 13
+      },
+      {
+        "raceId": "monza_2008",
+        "round": 14
+      },
+      {
+        "raceId": "marina_bay_2008",
+        "round": 15
+      },
+      {
+        "raceId": "fuji_2008",
+        "round": 16
+      },
+      {
+        "raceId": "shanghai_2008",
+        "round": 17
+      },
+      {
+        "raceId": "interlagos_2008",
+        "round": 18
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lewis",
+        "surname": "Hamilton",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Scuderia Ferrari"
+      }
+    }
+  },
+  "2009": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2009",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2009",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2009",
+        "round": 3
+      },
+      {
+        "raceId": "bahrain_2009",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2009",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2009",
+        "round": 6
+      },
+      {
+        "raceId": "istanbul_2009",
+        "round": 7
+      },
+      {
+        "raceId": "silverstone_2009",
+        "round": 8
+      },
+      {
+        "raceId": "nurburgring_2009",
+        "round": 9
+      },
+      {
+        "raceId": "hungaroring_2009",
+        "round": 10
+      },
+      {
+        "raceId": "valencia_2009",
+        "round": 11
+      },
+      {
+        "raceId": "spa_2009",
+        "round": 12
+      },
+      {
+        "raceId": "monza_2009",
+        "round": 13
+      },
+      {
+        "raceId": "marina_bay_2009",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_2009",
+        "round": 15
+      },
+      {
+        "raceId": "interlagos_2009",
+        "round": 16
+      },
+      {
+        "raceId": "yas_marina_2009",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Jenson",
+        "surname": "Button",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Brawn"
+      }
+    }
+  },
+  "2010": {
+    "rounds": [
+      {
+        "raceId": "bahrain_2010",
+        "round": 1
+      },
+      {
+        "raceId": "albert_park_2010",
+        "round": 2
+      },
+      {
+        "raceId": "sepang_2010",
+        "round": 3
+      },
+      {
+        "raceId": "shanghai_2010",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2010",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2010",
+        "round": 6
+      },
+      {
+        "raceId": "istanbul_2010",
+        "round": 7
+      },
+      {
+        "raceId": "villeneuve_2010",
+        "round": 8
+      },
+      {
+        "raceId": "valencia_2010",
+        "round": 9
+      },
+      {
+        "raceId": "silverstone_2010",
+        "round": 10
+      },
+      {
+        "raceId": "hockenheimring_2010",
+        "round": 11
+      },
+      {
+        "raceId": "hungaroring_2010",
+        "round": 12
+      },
+      {
+        "raceId": "spa_2010",
+        "round": 13
+      },
+      {
+        "raceId": "monza_2010",
+        "round": 14
+      },
+      {
+        "raceId": "marina_bay_2010",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_2010",
+        "round": 16
+      },
+      {
+        "raceId": "yeongam_2010",
+        "round": 17
+      },
+      {
+        "raceId": "interlagos_2010",
+        "round": 18
+      },
+      {
+        "raceId": "yas_marina_2010",
+        "round": 19
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Sebastian",
+        "surname": "Vettel",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Red Bull Racing"
+      }
+    }
+  },
+  "2011": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2011",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2011",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2011",
+        "round": 3
+      },
+      {
+        "raceId": "istanbul_2011",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2011",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2011",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2011",
+        "round": 7
+      },
+      {
+        "raceId": "valencia_2011",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_2011",
+        "round": 9
+      },
+      {
+        "raceId": "nurburgring_2011",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_2011",
+        "round": 11
+      },
+      {
+        "raceId": "spa_2011",
+        "round": 12
+      },
+      {
+        "raceId": "monza_2011",
+        "round": 13
+      },
+      {
+        "raceId": "marina_bay_2011",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_2011",
+        "round": 15
+      },
+      {
+        "raceId": "yeongam_2011",
+        "round": 16
+      },
+      {
+        "raceId": "buddh_2011",
+        "round": 17
+      },
+      {
+        "raceId": "yas_marina_2011",
+        "round": 18
+      },
+      {
+        "raceId": "interlagos_2011",
+        "round": 19
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Sebastian",
+        "surname": "Vettel",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Red Bull Racing"
+      }
+    }
+  },
+  "2012": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2012",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2012",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2012",
+        "round": 3
+      },
+      {
+        "raceId": "bahrain_2012",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2012",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2012",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2012",
+        "round": 7
+      },
+      {
+        "raceId": "valencia_2012",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_2012",
+        "round": 9
+      },
+      {
+        "raceId": "hockenheimring_2012",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_2012",
+        "round": 11
+      },
+      {
+        "raceId": "spa_2012",
+        "round": 12
+      },
+      {
+        "raceId": "monza_2012",
+        "round": 13
+      },
+      {
+        "raceId": "marina_bay_2012",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_2012",
+        "round": 15
+      },
+      {
+        "raceId": "yeongam_2012",
+        "round": 16
+      },
+      {
+        "raceId": "buddh_2012",
+        "round": 17
+      },
+      {
+        "raceId": "yas_marina_2012",
+        "round": 18
+      },
+      {
+        "raceId": "americas_2012",
+        "round": 19
+      },
+      {
+        "raceId": "interlagos_2012",
+        "round": 20
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Sebastian",
+        "surname": "Vettel",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Red Bull Racing"
+      }
+    }
+  },
+  "2013": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2013",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2013",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2013",
+        "round": 3
+      },
+      {
+        "raceId": "bahrain_2013",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2013",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2013",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2013",
+        "round": 7
+      },
+      {
+        "raceId": "silverstone_2013",
+        "round": 8
+      },
+      {
+        "raceId": "nurburgring_2013",
+        "round": 9
+      },
+      {
+        "raceId": "hungaroring_2013",
+        "round": 10
+      },
+      {
+        "raceId": "spa_2013",
+        "round": 11
+      },
+      {
+        "raceId": "monza_2013",
+        "round": 12
+      },
+      {
+        "raceId": "marina_bay_2013",
+        "round": 13
+      },
+      {
+        "raceId": "yeongam_2013",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_2013",
+        "round": 15
+      },
+      {
+        "raceId": "buddh_2013",
+        "round": 16
+      },
+      {
+        "raceId": "yas_marina_2013",
+        "round": 17
+      },
+      {
+        "raceId": "americas_2013",
+        "round": 18
+      },
+      {
+        "raceId": "interlagos_2013",
+        "round": 19
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Sebastian",
+        "surname": "Vettel",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Red Bull Racing"
+      }
+    }
+  },
+  "2014": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2014",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2014",
+        "round": 2
+      },
+      {
+        "raceId": "bahrain_2014",
+        "round": 3
+      },
+      {
+        "raceId": "shanghai_2014",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2014",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2014",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2014",
+        "round": 7
+      },
+      {
+        "raceId": "red_bull_ring_2014",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_2014",
+        "round": 9
+      },
+      {
+        "raceId": "hockenheimring_2014",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_2014",
+        "round": 11
+      },
+      {
+        "raceId": "spa_2014",
+        "round": 12
+      },
+      {
+        "raceId": "monza_2014",
+        "round": 13
+      },
+      {
+        "raceId": "marina_bay_2014",
+        "round": 14
+      },
+      {
+        "raceId": "suzuka_2014",
+        "round": 15
+      },
+      {
+        "raceId": "sochi_2014",
+        "round": 16
+      },
+      {
+        "raceId": "americas_2014",
+        "round": 17
+      },
+      {
+        "raceId": "interlagos_2014",
+        "round": 18
+      },
+      {
+        "raceId": "yas_marina_2014",
+        "round": 19
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lewis",
+        "surname": "Hamilton",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2015": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2015",
+        "round": 1
+      },
+      {
+        "raceId": "sepang_2015",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2015",
+        "round": 3
+      },
+      {
+        "raceId": "bahrain_2015",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2015",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2015",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2015",
+        "round": 7
+      },
+      {
+        "raceId": "red_bull_ring_2015",
+        "round": 8
+      },
+      {
+        "raceId": "silverstone_2015",
+        "round": 9
+      },
+      {
+        "raceId": "hungaroring_2015",
+        "round": 10
+      },
+      {
+        "raceId": "spa_2015",
+        "round": 11
+      },
+      {
+        "raceId": "monza_2015",
+        "round": 12
+      },
+      {
+        "raceId": "marina_bay_2015",
+        "round": 13
+      },
+      {
+        "raceId": "suzuka_2015",
+        "round": 14
+      },
+      {
+        "raceId": "sochi_2015",
+        "round": 15
+      },
+      {
+        "raceId": "americas_2015",
+        "round": 16
+      },
+      {
+        "raceId": "rodriguez_2015",
+        "round": 17
+      },
+      {
+        "raceId": "interlagos_2015",
+        "round": 18
+      },
+      {
+        "raceId": "yas_marina_2015",
+        "round": 19
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lewis",
+        "surname": "Hamilton",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2016": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2016",
+        "round": 1
+      },
+      {
+        "raceId": "bahrain_2016",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2016",
+        "round": 3
+      },
+      {
+        "raceId": "sochi_2016",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2016",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2016",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2016",
+        "round": 7
+      },
+      {
+        "raceId": "baku_2016",
+        "round": 8
+      },
+      {
+        "raceId": "red_bull_ring_2016",
+        "round": 9
+      },
+      {
+        "raceId": "silverstone_2016",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_2016",
+        "round": 11
+      },
+      {
+        "raceId": "hockenheimring_2016",
+        "round": 12
+      },
+      {
+        "raceId": "spa_2016",
+        "round": 13
+      },
+      {
+        "raceId": "monza_2016",
+        "round": 14
+      },
+      {
+        "raceId": "marina_bay_2016",
+        "round": 15
+      },
+      {
+        "raceId": "sepang_2016",
+        "round": 16
+      },
+      {
+        "raceId": "suzuka_2016",
+        "round": 17
+      },
+      {
+        "raceId": "americas_2016",
+        "round": 18
+      },
+      {
+        "raceId": "rodriguez_2016",
+        "round": 19
+      },
+      {
+        "raceId": "interlagos_2016",
+        "round": 20
+      },
+      {
+        "raceId": "yas_marina_2016",
+        "round": 21
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Nico",
+        "surname": "Rosberg",
+        "nationality": "Germany"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2017": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2017",
+        "round": 1
+      },
+      {
+        "raceId": "shanghai_2017",
+        "round": 2
+      },
+      {
+        "raceId": "bahrain_2017",
+        "round": 3
+      },
+      {
+        "raceId": "sochi_2017",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2017",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2017",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2017",
+        "round": 7
+      },
+      {
+        "raceId": "baku_2017",
+        "round": 8
+      },
+      {
+        "raceId": "red_bull_ring_2017",
+        "round": 9
+      },
+      {
+        "raceId": "silverstone_2017",
+        "round": 10
+      },
+      {
+        "raceId": "hungaroring_2017",
+        "round": 11
+      },
+      {
+        "raceId": "spa_2017",
+        "round": 12
+      },
+      {
+        "raceId": "monza_2017",
+        "round": 13
+      },
+      {
+        "raceId": "marina_bay_2017",
+        "round": 14
+      },
+      {
+        "raceId": "sepang_2017",
+        "round": 15
+      },
+      {
+        "raceId": "suzuka_2017",
+        "round": 16
+      },
+      {
+        "raceId": "americas_2017",
+        "round": 17
+      },
+      {
+        "raceId": "rodriguez_2017",
+        "round": 18
+      },
+      {
+        "raceId": "interlagos_2017",
+        "round": 19
+      },
+      {
+        "raceId": "yas_marina_2017",
+        "round": 20
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lewis",
+        "surname": "Hamilton",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2018": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2018",
+        "round": 1
+      },
+      {
+        "raceId": "bahrain_2018",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2018",
+        "round": 3
+      },
+      {
+        "raceId": "baku_2018",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2018",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2018",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2018",
+        "round": 7
+      },
+      {
+        "raceId": "ricard_2018",
+        "round": 8
+      },
+      {
+        "raceId": "red_bull_ring_2018",
+        "round": 9
+      },
+      {
+        "raceId": "silverstone_2018",
+        "round": 10
+      },
+      {
+        "raceId": "hockenheimring_2018",
+        "round": 11
+      },
+      {
+        "raceId": "hungaroring_2018",
+        "round": 12
+      },
+      {
+        "raceId": "spa_2018",
+        "round": 13
+      },
+      {
+        "raceId": "monza_2018",
+        "round": 14
+      },
+      {
+        "raceId": "marina_bay_2018",
+        "round": 15
+      },
+      {
+        "raceId": "sochi_2018",
+        "round": 16
+      },
+      {
+        "raceId": "suzuka_2018",
+        "round": 17
+      },
+      {
+        "raceId": "americas_2018",
+        "round": 18
+      },
+      {
+        "raceId": "rodriguez_2018",
+        "round": 19
+      },
+      {
+        "raceId": "interlagos_2018",
+        "round": 20
+      },
+      {
+        "raceId": "yas_marina_2018",
+        "round": 21
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lewis",
+        "surname": "Hamilton",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2019": {
+    "rounds": [
+      {
+        "raceId": "albert_park_2019",
+        "round": 1
+      },
+      {
+        "raceId": "bahrain_2019",
+        "round": 2
+      },
+      {
+        "raceId": "shanghai_2019",
+        "round": 3
+      },
+      {
+        "raceId": "baku_2019",
+        "round": 4
+      },
+      {
+        "raceId": "catalunya_2019",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2019",
+        "round": 6
+      },
+      {
+        "raceId": "villeneuve_2019",
+        "round": 7
+      },
+      {
+        "raceId": "ricard_2019",
+        "round": 8
+      },
+      {
+        "raceId": "red_bull_ring_2019",
+        "round": 9
+      },
+      {
+        "raceId": "silverstone_2019",
+        "round": 10
+      },
+      {
+        "raceId": "hockenheimring_2019",
+        "round": 11
+      },
+      {
+        "raceId": "hungaroring_2019",
+        "round": 12
+      },
+      {
+        "raceId": "spa_2019",
+        "round": 13
+      },
+      {
+        "raceId": "monza_2019",
+        "round": 14
+      },
+      {
+        "raceId": "marina_bay_2019",
+        "round": 15
+      },
+      {
+        "raceId": "sochi_2019",
+        "round": 16
+      },
+      {
+        "raceId": "suzuka_2019",
+        "round": 17
+      },
+      {
+        "raceId": "rodriguez_2019",
+        "round": 18
+      },
+      {
+        "raceId": "americas_2019",
+        "round": 19
+      },
+      {
+        "raceId": "interlagos_2019",
+        "round": 20
+      },
+      {
+        "raceId": "yas_marina_2019",
+        "round": 21
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lewis",
+        "surname": "Hamilton",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2020": {
+    "rounds": [
+      {
+        "raceId": "Austrian Grand Prix_2020",
+        "round": 1
+      },
+      {
+        "raceId": "Styrian Grand Prix_2020",
+        "round": 2
+      },
+      {
+        "raceId": "Hungarian Grand Prix_2020",
+        "round": 3
+      },
+      {
+        "raceId": "British Grand Prix_2020",
+        "round": 4
+      },
+      {
+        "raceId": "70th Anniversary Grand Prix_2020",
+        "round": 5
+      },
+      {
+        "raceId": "Spanish Grand Prix_2020",
+        "round": 6
+      },
+      {
+        "raceId": "Belgian Grand Prix_2020",
+        "round": 7
+      },
+      {
+        "raceId": "Italian Grand Prix_2020",
+        "round": 8
+      },
+      {
+        "raceId": "Tuscan Grand Prix_2020",
+        "round": 9
+      },
+      {
+        "raceId": "Russian Grand Prix_2020",
+        "round": 10
+      },
+      {
+        "raceId": "Eifel Grand Prix_2020",
+        "round": 11
+      },
+      {
+        "raceId": "Portuguese Grand Prix_2020",
+        "round": 12
+      },
+      {
+        "raceId": "Emilia Romagna Grand Prix_2020",
+        "round": 13
+      },
+      {
+        "raceId": "Turkish Grand Prix_2020",
+        "round": 14
+      },
+      {
+        "raceId": "Bahrain Grand Prix_2020",
+        "round": 15
+      },
+      {
+        "raceId": "Sakhir Grand Prix_2020",
+        "round": 16
+      },
+      {
+        "raceId": "Abu Dhabi Grand Prix_2020",
+        "round": 17
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lewis",
+        "surname": "Hamilton",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2021": {
+    "rounds": [
+      {
+        "raceId": "Bahrain Grand Prix_2021",
+        "round": 1
+      },
+      {
+        "raceId": "Emilia Romagna Grand Prix_2021",
+        "round": 2
+      },
+      {
+        "raceId": "Portuguese Grand Prix_2021",
+        "round": 3
+      },
+      {
+        "raceId": "Spanish Grand Prix_2021",
+        "round": 4
+      },
+      {
+        "raceId": "Monaco Grand Prix_2021",
+        "round": 5
+      },
+      {
+        "raceId": "Azerbaijan Grand Prix_2021",
+        "round": 6
+      },
+      {
+        "raceId": "French Grand Prix_2021",
+        "round": 7
+      },
+      {
+        "raceId": "Styrian Grand Prix_2021",
+        "round": 8
+      },
+      {
+        "raceId": "Austrian Grand Prix_2021",
+        "round": 9
+      },
+      {
+        "raceId": "British Grand Prix_2021",
+        "round": 10
+      },
+      {
+        "raceId": "Hungarian Grand Prix_2021",
+        "round": 11
+      },
+      {
+        "raceId": "Belgian Grand Prix_2021",
+        "round": 12
+      },
+      {
+        "raceId": "Dutch Grand Prix_2021",
+        "round": 13
+      },
+      {
+        "raceId": "Italian Grand Prix_2021",
+        "round": 14
+      },
+      {
+        "raceId": "Russian Grand Prix_2021",
+        "round": 15
+      },
+      {
+        "raceId": "Turkish Grand Prix_2021",
+        "round": 16
+      },
+      {
+        "raceId": "United States Grand Prix_2021",
+        "round": 17
+      },
+      {
+        "raceId": "Mexico City Grand Prix_2021",
+        "round": 18
+      },
+      {
+        "raceId": "São Paulo Grand Prix_2021",
+        "round": 19
+      },
+      {
+        "raceId": "Qatar Grand Prix_2021",
+        "round": 20
+      },
+      {
+        "raceId": "Saudi Arabian Grand Prix_2021",
+        "round": 21
+      },
+      {
+        "raceId": "Abu Dhabi Grand Prix_2021",
+        "round": 22
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Max",
+        "surname": "Verstappen",
+        "nationality": "Netherlands"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  },
+  "2022": {
+    "rounds": [
+      {
+        "raceId": "Bahrain Grand Prix_2022",
+        "round": 1
+      },
+      {
+        "raceId": "Saudi Arabian Grand Prix_2022",
+        "round": 2
+      },
+      {
+        "raceId": "Australian Grand Prix_2022",
+        "round": 3
+      },
+      {
+        "raceId": "Emilia Romagna Grand Prix_2022",
+        "round": 4
+      },
+      {
+        "raceId": "Miami Grand Prix_2022",
+        "round": 5
+      },
+      {
+        "raceId": "Spanish Grand Prix_2022",
+        "round": 6
+      },
+      {
+        "raceId": "Monaco Grand Prix_2022",
+        "round": 7
+      },
+      {
+        "raceId": "Azerbaijan Grand Prix_2022",
+        "round": 8
+      },
+      {
+        "raceId": "Canadian Grand Prix_2022",
+        "round": 9
+      },
+      {
+        "raceId": "British Grand Prix_2022",
+        "round": 10
+      },
+      {
+        "raceId": "Austrian Grand Prix_2022",
+        "round": 11
+      },
+      {
+        "raceId": "French Grand Prix_2022",
+        "round": 12
+      },
+      {
+        "raceId": "Hungarian Grand Prix_2022",
+        "round": 13
+      },
+      {
+        "raceId": "Belgian Grand Prix_2022",
+        "round": 14
+      },
+      {
+        "raceId": "Dutch Grand Prix_2022",
+        "round": 15
+      },
+      {
+        "raceId": "Italian Grand Prix_2022",
+        "round": 16
+      },
+      {
+        "raceId": "Singapore Grand Prix_2022",
+        "round": 17
+      },
+      {
+        "raceId": "Japanese Grand Prix_2022",
+        "round": 18
+      },
+      {
+        "raceId": "United States Grand Prix_2022",
+        "round": 19
+      },
+      {
+        "raceId": "Mexico City Grand Prix_2022",
+        "round": 20
+      },
+      {
+        "raceId": "São Paulo Grand Prix_2022",
+        "round": 21
+      },
+      {
+        "raceId": "Abu Dhabi Grand Prix_2022",
+        "round": 22
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Max",
+        "surname": "Verstappen",
+        "nationality": "Netherlands"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Red Bull Racing"
+      }
+    }
+  },
+  "2023": {
+    "rounds": [
+      {
+        "raceId": "Bahrain Grand Prix_2023",
+        "round": 1
+      },
+      {
+        "raceId": "Saudi Arabian Grand Prix_2023",
+        "round": 2
+      },
+      {
+        "raceId": "Australian Grand Prix_2023",
+        "round": 3
+      },
+      {
+        "raceId": "Azerbaijan Grand Prix_2023",
+        "round": 4
+      },
+      {
+        "raceId": "Miami Grand Prix_2023",
+        "round": 5
+      },
+      {
+        "raceId": "Monaco Grand Prix_2023",
+        "round": 6
+      },
+      {
+        "raceId": "Spanish Grand Prix_2023",
+        "round": 7
+      },
+      {
+        "raceId": "Canadian Grand Prix_2023",
+        "round": 8
+      },
+      {
+        "raceId": "Austrian Grand Prix_2023",
+        "round": 9
+      },
+      {
+        "raceId": "British Grand Prix_2023",
+        "round": 10
+      },
+      {
+        "raceId": "Hungarian Grand Prix_2023",
+        "round": 11
+      },
+      {
+        "raceId": "Belgian Grand Prix_2023",
+        "round": 12
+      },
+      {
+        "raceId": "Dutch Grand Prix_2023",
+        "round": 13
+      },
+      {
+        "raceId": "Italian Grand Prix_2023",
+        "round": 14
+      },
+      {
+        "raceId": "Singapore Grand Prix_2023",
+        "round": 15
+      },
+      {
+        "raceId": "Japanese Grand Prix_2023",
+        "round": 16
+      },
+      {
+        "raceId": "Qatar Grand Prix_2023",
+        "round": 17
+      },
+      {
+        "raceId": "United States Grand Prix_2023",
+        "round": 18
+      },
+      {
+        "raceId": "Mexico City Grand Prix_2023",
+        "round": 19
+      },
+      {
+        "raceId": "São Paulo Grand Prix_2023",
+        "round": 20
+      },
+      {
+        "raceId": "Las Vegas Grand Prix_2023",
+        "round": 21
+      },
+      {
+        "raceId": "Abu Dhabi Grand Prix_2023",
+        "round": 22
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Max",
+        "surname": "Verstappen",
+        "nationality": "Netherlands"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Red Bull Racing"
+      }
+    }
+  },
+  "2024": {
+    "rounds": [
+      {
+        "raceId": "bahrein_2024",
+        "round": 1
+      },
+      {
+        "raceId": "jeddah_2024",
+        "round": 2
+      },
+      {
+        "raceId": "australia_2024",
+        "round": 3
+      },
+      {
+        "raceId": "japan_2024",
+        "round": 4
+      },
+      {
+        "raceId": "china_2024",
+        "round": 5
+      },
+      {
+        "raceId": "miami_2024",
+        "round": 6
+      },
+      {
+        "raceId": "imola_2024",
+        "round": 7
+      },
+      {
+        "raceId": "monaco_2024",
+        "round": 8
+      },
+      {
+        "raceId": "canada_2024",
+        "round": 9
+      },
+      {
+        "raceId": "spain_2024",
+        "round": 10
+      },
+      {
+        "raceId": "austria_2024",
+        "round": 11
+      },
+      {
+        "raceId": "british_2024",
+        "round": 12
+      },
+      {
+        "raceId": "hungary_2024",
+        "round": 13
+      },
+      {
+        "raceId": "belgium_2024",
+        "round": 14
+      },
+      {
+        "raceId": "dutch_2024",
+        "round": 15
+      },
+      {
+        "raceId": "italian_2024",
+        "round": 16
+      },
+      {
+        "raceId": "azerbaijan_2024",
+        "round": 17
+      },
+      {
+        "raceId": "singapore_2024",
+        "round": 18
+      },
+      {
+        "raceId": "united_states_2024",
+        "round": 19
+      },
+      {
+        "raceId": "mexican_2024",
+        "round": 20
+      },
+      {
+        "raceId": "brazilian_2024",
+        "round": 21
+      },
+      {
+        "raceId": "las_vegas_2024",
+        "round": 22
+      },
+      {
+        "raceId": "qatar_2024",
+        "round": 23
+      },
+      {
+        "raceId": "abu_dhabi_2024",
+        "round": 24
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Max",
+        "surname": "Verstappen",
+        "nationality": "Netherlands"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "McLaren Formula 1 Team"
+      }
+    }
+  },
+  "2025": {
+    "rounds": [
+      {
+        "raceId": "australian_2025",
+        "round": 1
+      },
+      {
+        "raceId": "chinese_2025",
+        "round": 2
+      },
+      {
+        "raceId": "japanese_2025",
+        "round": 3
+      },
+      {
+        "raceId": "bahrain_2025",
+        "round": 4
+      },
+      {
+        "raceId": "saudi_arabia_2025",
+        "round": 5
+      },
+      {
+        "raceId": "miami_2025",
+        "round": 6
+      },
+      {
+        "raceId": "emilia_romagna_2025",
+        "round": 7
+      },
+      {
+        "raceId": "monaco_2025",
+        "round": 8
+      },
+      {
+        "raceId": "spanish_2025",
+        "round": 9
+      },
+      {
+        "raceId": "canadian_2025",
+        "round": 10
+      },
+      {
+        "raceId": "austrian_2025",
+        "round": 11
+      },
+      {
+        "raceId": "british_2025",
+        "round": 12
+      },
+      {
+        "raceId": "belgian_2025",
+        "round": 13
+      },
+      {
+        "raceId": "hungarian_2025",
+        "round": 14
+      },
+      {
+        "raceId": "dutch_2025",
+        "round": 15
+      },
+      {
+        "raceId": "italian_2025",
+        "round": 16
+      },
+      {
+        "raceId": "azerbaijan_2025",
+        "round": 17
+      },
+      {
+        "raceId": "singapore_2025",
+        "round": 18
+      },
+      {
+        "raceId": "united_states_2025",
+        "round": 19
+      },
+      {
+        "raceId": "mexican_2025",
+        "round": 20
+      },
+      {
+        "raceId": "brazilian_2025",
+        "round": 21
+      },
+      {
+        "raceId": "las_vegas_2025",
+        "round": 22
+      },
+      {
+        "raceId": "qatar_2025",
+        "round": 23
+      },
+      {
+        "raceId": "abu_dhabi_2025",
+        "round": 24
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Lando",
+        "surname": "Norris",
+        "nationality": "Great Britain"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "McLaren Formula 1 Team"
+      }
+    }
+  },
+  "2026": {
+    "rounds": [
+      {
+        "raceId": "australian_2026",
+        "round": 1
+      },
+      {
+        "raceId": "chinese_2026",
+        "round": 2
+      },
+      {
+        "raceId": "japanese_2026",
+        "round": 3
+      },
+      {
+        "raceId": "miami_2026",
+        "round": 4
+      },
+      {
+        "raceId": "canadian_2026",
+        "round": 5
+      },
+      {
+        "raceId": "monaco_2026",
+        "round": 6
+      },
+      {
+        "raceId": "catalunya_2026",
+        "round": 7
+      },
+      {
+        "raceId": "austrian_2026",
+        "round": 8
+      },
+      {
+        "raceId": "british_2026",
+        "round": 9
+      },
+      {
+        "raceId": "belgian_2026",
+        "round": 10
+      },
+      {
+        "raceId": "hungarian_2026",
+        "round": 11
+      },
+      {
+        "raceId": "dutch_2026",
+        "round": 12
+      },
+      {
+        "raceId": "italian_2026",
+        "round": 13
+      },
+      {
+        "raceId": "spanish_2026",
+        "round": 14
+      },
+      {
+        "raceId": "azerbaijan_2026",
+        "round": 15
+      },
+      {
+        "raceId": "bahrain_2026",
+        "round": 16
+      },
+      {
+        "raceId": "singapore_2026",
+        "round": 17
+      },
+      {
+        "raceId": "united_states_2026",
+        "round": 18
+      },
+      {
+        "raceId": "mexican_2026",
+        "round": 19
+      },
+      {
+        "raceId": "brazilian_2026",
+        "round": 20
+      },
+      {
+        "raceId": "las_vegas_2026",
+        "round": 21
+      },
+      {
+        "raceId": "qatar_2026",
+        "round": 22
+      },
+      {
+        "raceId": "abu_dhabi_2026",
+        "round": 23
+      }
+    ],
+    "driver": {
+      "position": 1,
+      "driver": {
+        "name": "Andrea",
+        "surname": "Kimi Antonelli",
+        "nationality": "Italy"
+      }
+    },
+    "team": {
+      "position": 1,
+      "team": {
+        "teamName": "Mercedes Formula 1 Team"
+      }
+    }
+  }
+}

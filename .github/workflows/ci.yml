@@ -6,8 +6,7 @@ on:
   pull_request:
     branches: [master, main]
 
-# Une nouvelle poussée annule la précédente sur la même branche : inutile de
-# payer deux fois un job qui traverse une API externe.
+# Une nouvelle poussée annule la précédente sur la même branche.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -49,11 +48,12 @@ jobs:
 
       - name: Build (Next.js)
         run: npm run build
+        env:
+          CLEAN_LAP_FIXTURE_SCENARIO: season
+          NODE_OPTIONS: --import="${{ github.workspace }}/e2e/fixtures/f1api.mjs"
 
   e2e:
     runs-on: ubuntu-latest
-    # Job séparé : le smoke e2e traverse f1api.dev, une API publique externe.
-    # Un hoquet de leur côté ne doit pas masquer le signal lint/types/build.
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -72,6 +72,11 @@ jobs:
 
       - name: Smoke e2e
         run: npm run test:e2e
+
+      - name: End-of-season e2e
+        run: npm run test:e2e
+        env:
+          CLEAN_LAP_FIXTURE_SCENARIO: offseason
 
       - name: Upload report on failure
         if: failure()

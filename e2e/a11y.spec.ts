@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, fixtureYear, test } from "./test";
 
 /**
  * Garde-fou d'accessibilité. L'audit initial relevait 65 nœuds en violation
@@ -29,7 +29,7 @@ const ROUTES = [
   // et ne voyait aucune de ces lignes : l'`opacity` des lignes courues divisait
   // le contraste de chaque enfant (numéro de manche à 2,48 au lieu de 3,54).
   "/calendar?season=2024",
-  `/results/${new Date().getFullYear()}`,
+  `/results/${fixtureYear}`,
   // Les fiches de détail n'étaient pas auditées. Et `ferrari` seule ne
   // suffisait pas : son rouge est assez clair pour passer, là où le bleu
   // Red Bull des intitulés tombait à 3,01:1 pour du texte de 12 px.
@@ -119,7 +119,7 @@ test.describe("accessibilité", () => {
     await page.goto("/");
 
     const countdown = page.locator("[data-countdown]");
-    test.skip(!(await countdown.isVisible()), "pas de course à venir");
+    await expect(countdown).toBeVisible();
 
     // Les chiffres animés sont masqués aux lecteurs d'écran : un `aria-live`
     // sur un compteur à la seconde rendrait la page inutilisable.
@@ -134,8 +134,6 @@ test.describe("accessibilité", () => {
 
     // Les onze CTA écrits à la main n'en avaient aucun avant.
     const cta = page.getByRole("link", { name: /voir le week-end/i }).first();
-    test.skip(!(await cta.isVisible()), "pas de course à venir");
-
     await cta.focus();
     const outline = await cta.evaluate((el) => {
       const s = getComputedStyle(el);

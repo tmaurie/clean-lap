@@ -122,7 +122,7 @@ docs/api/     Réponses réelles de l'API, utilisées par les tests
 
 ## Dépannage
 
-**Les tests de 404 échouent avec un 500 sur la suite complète.** Sous le volume de requêtes des tests, f1api.dev finit par répondre `403 Forbidden`, y compris sur des URL valides. Une panne en amont n'est pas un « ça n'existe pas », donc la page renvoie 500 plutôt que 404 — volontairement. Rejoués isolément, ces tests passent ; en CI, le job e2e a deux tentatives supplémentaires et reste séparé de lint, types et build.
+**Tests Playwright.** Le serveur Next rejoue les [fixtures f1api.dev](./e2e/fixtures) lors du build et du rendu. Les tests exécutent les mappers, les pages et les routes de l'application avec une date commune au serveur et au navigateur. `npm run test:e2e` couvre la saison en cours et la distinction entre un `404` et un `429` en amont. `CLEAN_LAP_FIXTURE_SCENARIO=offseason npm run test:e2e` vérifie la fin de saison. Les deux scénarios tournent en CI.
 
 **Une page affiche « indisponible ».** L'API a répondu en erreur. Les réponses réussies restent en cache : un rechargement quelques instants plus tard suffit généralement.
 
